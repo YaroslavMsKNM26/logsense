@@ -1,0 +1,17 @@
+Режим,Тип сесії,Rules,PCA,IForest,Markov
+unsupervised,brute_force,1.00,0.00,1.00,0.00
+unsupervised,db_timeout,1.00,1.00,1.00,0.00
+unsupervised,crash,1.00,1.00,1.00,0.40
+unsupervised,incomplete,0.00,0.00,0.00,0.00
+unsupervised,retry_storm,0.00,0.31,1.00,0.00
+unsupervised,rate_limit,0.00,0.00,1.00,0.00
+unsupervised,payment_dup,0.00,0.00,0.10,0.00
+unsupervised,normal,0.04,0.02,0.09,0.01
+baseline,brute_force,1.00,1.00,1.00,1.00
+baseline,db_timeout,1.00,1.00,1.00,1.00
+baseline,crash,1.00,1.00,1.00,1.00
+baseline,incomplete,0.00,1.00,0.00,1.00
+baseline,retry_storm,0.00,1.00,1.00,1.00
+baseline,rate_limit,0.00,1.00,1.00,1.00
+baseline,payment_dup,0.00,0.01,0.00,1.00
+baseline,normal,0.04,0.01,0.25,0.01

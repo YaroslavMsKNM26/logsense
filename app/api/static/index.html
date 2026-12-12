@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogSense — система обробки логів ПЗ</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▤</span> LogSense <small>система обробки логів програмного забезпечення</small></div>
+  <a class="apilink" href="/docs" target="_blank">REST API (Swagger)</a>
+</header>
+<div class="layout">
+  <aside>
+    <section class="card">
+      <h3>Завантажити журнал</h3>
+      <form id="uploadForm">
+        <label>Лог-файл для аналізу<input type="file" name="file" required></label>
+        <label>Еталонний журнал (нормальна робота, необов'язково)<input type="file" name="baseline"></label>
+        <label>Парсер шаблонів
+          <select name="parser"><option value="drain">Drain (дерево фіксованої глибини)</option><option value="regex">Regex (базовий)</option></select>
+        </label>
+        <button type="submit">Обробити</button>
+      </form>
+    </section>
+    <section class="card">
+      <h3>Демо-журнал з розміткою</h3>
+      <form id="demoForm">
+        <div class="row2">
+          <label>Сесій<input type="number" name="sessions" value="2000" min="50" max="50000"></label>
+          <label>Аномалій, %<input type="number" name="rate" value="6" min="0" max="50" step="0.5"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="baseline" checked> навчати на еталонному журналі</label>
+        <label>Парсер<select name="parser"><option value="drain">Drain</option><option value="regex">Regex</option></select></label>
+        <button type="submit">Згенерувати й обробити</button>
+      </form>
+    </section>
+    <section class="card">
+      <h3>Історія запусків</h3>
+      <ul id="runs" class="runs"></ul>
+    </section>
+  </aside>
+  <main>
+    <div id="status" class="status">Оберіть запуск або завантажте журнал.</div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="active">Огляд</button>
+      <button data-tab="anomalies">Аномалії</button>
+      <button data-tab="templates">Шаблони</button>
+      <button data-tab="search">Пошук</button>
+      <button data-tab="records">Журнал</button>
+      <button data-tab="evaluation">Оцінювання</button>
+    </nav>
+
+    <section id="tab-overview" class="tab active">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h4>Розподіл за рівнями</h4><div class="chartbox" style="height:260px"><canvas id="chLevels"></canvas></div></div>
+        <div class="card"><h4>Знайдено аномальних груп (за методами)</h4><div class="chartbox" style="height:260px"><canvas id="chAnom"></canvas></div></div>
+      </div>
+      <div class="card"><h4>Динаміка подій по хвилинах</h4><div class="chartbox" style="height:240px"><canvas id="chTimeline"></canvas></div></div>
+      <div class="grid2">
+        <div class="card"><h4>Найчастіші шаблони</h4><div id="topTpl"></div></div>
+        <div class="card"><h4>Час обробки етапів, мс</h4><div id="timings"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-anomalies" class="tab">
+      <div class="toolbar">
+        <label>Метод <select id="method"></select></label>
+        <label class="check"><input type="checkbox" id="onlyAnom" checked> лише аномальні</label>
+        <span id="anomCount" class="muted"></span>
+      </div>
+      <div class="grid2 wide-left">
+        <div class="card scroll"><table id="anomTable"></table></div>
+        <div class="card scroll"><h4 id="groupTitle">Події групи</h4><div id="groupView" class="muted">Натисніть на групу ліворуч.</div></div>
+      </div>
+    </section>
+
+    <section id="tab-templates" class="tab">
+      <div class="toolbar"><input id="tplFilter" placeholder="Фільтр шаблонів…"> <span id="tplCount" class="muted"></span></div>
+      <div class="card scroll"><table id="tplTable"></table></div>
+    </section>
+
+    <section id="tab-search" class="tab">
+      <form class="toolbar" id="searchForm">
+        <input id="q" placeholder="Напр.: timeout db-primary, locked alice, error payment" size="50">
+        <button type="submit">Шукати (BM25)</button><span id="searchInfo" class="muted"></span>
+      </form>
+      <div class="card scroll"><table id="searchTable"></table></div>
+    </section>
+
+    <section id="tab-records" class="tab">
+      <div class="toolbar">
+        <select id="fLevel"><option value="">усі рівні</option><option>FATAL</option><option>ERROR</option><option>WARN</option><option>INFO</option><option>DEBUG</option></select>
+        <input id="fComp" placeholder="компонент">
+        <input id="fTpl" placeholder="id шаблону">
+        <button id="fApply">Застосувати</button>
+        <button id="prev">◀</button><span id="page" class="muted"></span><button id="next">▶</button>
+      </div>
+      <div class="card scroll"><table id="recTable"></table></div>
+    </section>
+
+    <section id="tab-evaluation" class="tab">
+      <p class="muted">Метрики обчислюються для демо-журналів, для яких відома еталонна розмітка сесій.</p>
+      <div class="card"><table id="evalTable"></table></div>
+      <div class="card"><div class="chartbox" style="height:280px"><canvas id="chEval"></canvas></div></div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

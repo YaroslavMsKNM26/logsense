@@ -1,0 +1,20 @@
+event_id,level,component,template
+E1,INFO,api-gateway,Received request {method} {path} from {ip}
+E2,INFO,auth-service,User {user} authenticated successfully
+E3,INFO,db-service,Query executed in {ms} ms on table {table}
+E4,INFO,cache,Cache {hitmiss} for key {key}
+E5,INFO,api-gateway,Response {status} sent in {ms} ms
+E6,WARN,db-service,Slow query detected: {ms} ms on table {table}
+E7,WARN,net,Retrying connection to {host} attempt {n}
+E8,INFO,net,Connection to {host} established
+E9,ERROR,metrics,Failed to send metrics to {host}: connection refused
+E10,DEBUG,scheduler,Heartbeat from worker {worker} load {load}
+E11,WARN,auth-service,Authentication failed for user {user}: invalid password
+E12,ERROR,auth-service,Account {user} locked after {n} failed attempts
+E13,ERROR,db-service,Database connection timeout after {ms} ms
+E14,ERROR,api-gateway,Internal server error while processing {path}
+E15,ERROR,app,Unexpected NullPointerException in module {module}
+E16,INFO,app,Stack trace written to {file}
+E17,INFO,payment,Payment {txid} authorized for amount {amount} {currency}
+E18,WARN,api-gateway,Request from {ip} exceeded rate limit
+E19,INFO,auth-service,Token refreshed for user {user}
