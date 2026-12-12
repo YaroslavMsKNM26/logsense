@@ -23,7 +23,7 @@ LogSense завантажує журнали (логи) програм, авто
 
 ```bash
 cd logsense
-./run.sh
+./run.sh        # або: bash run.sh
 ```
 
 Скрипт створить віртуальне середовище `.venv`, встановить залежності й запустить сервер.
@@ -39,6 +39,24 @@ uvicorn app.api.main:app --reload
 ```
 
 Зупинити сервер — `Ctrl+C`.
+
+## Запуск на Windows
+
+1. Встановіть Python 3.9+ з https://www.python.org/downloads/ і під час встановлення позначте **Add python.exe to PATH**.
+2. Скопіюйте папку `logsense` на локальний диск (не запускайте з флешки).
+3. Двічі клацніть `run.bat` (або в терміналі: `run.bat`). Перший запуск потребує інтернету для встановлення бібліотек.
+4. Браузер відкриється на **http://127.0.0.1:8000**.
+
+Вручну (PowerShell):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn app.api.main:app
+```
+
+Якщо порт 8000 зайнятий: `python -m uvicorn app.api.main:app --port 8001`.
 
 ### Швидка демонстрація у веб-інтерфейсі
 
